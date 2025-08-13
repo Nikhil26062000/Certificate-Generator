@@ -1,0 +1,10 @@
+{
+    "dancing script": {
+        "bold": "dancing_script_bold_4f60487451b78c43bb967dc88ec2cf85"
+    },
+    "montserrat": {
+        "normal": "\/home\/user1\/Projects\/Certificate Generate\/bluestart\/vendor\/dompdf\/dompdf\/lib\/fonts\/montserrat_normal_b26a9dda87c06da407186511df8eb0ff",
+        "bold": "\/home\/user1\/Projects\/Certificate Generate\/bluestart\/vendor\/dompdf\/dompdf\/lib\/fonts\/montserrat_bold_2d27f12dc5b9646bc5af3affbf0b8df4",
+        "800": "montserrat_800_777487bdb24134e482d0e05274b20d94"
+    }
+}

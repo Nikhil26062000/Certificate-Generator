@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Tree Plantation Certificate | Blue Star Theme</title>
+
+    <!-- http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/LibreFranklin-Bold.ttf
+http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/LibreFranklin-ExtraBold.otf
+http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/LibreFranklin-Regular.otf -->
+
+    <!-- html2canvas for exporting as image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- (optional but good) preload the files -->
+    <link rel="preload"
+        href="http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/amsterdam-two-ttf.ttf"
+        as="font" type="font/woff2" crossorigin>
+    <link rel="preload"
+        href="http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/LibreFranklin-Bold.ttf"
+        as="font" type="font/woff2" crossorigin>
+    <link rel="preload"
+        href="http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/LibreFranklin-ExtraBold.otf"
+        as="font" type="font/woff2" crossorigin>
+    <link rel="preload"
+        href="http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/LibreFranklin-Regular.otf"
+        as="font" type="font/ttf" crossorigin>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Libre Franklin */
+        @font-face {
+            font-family: 'Libre Franklin';
+            src: url('Fonts/LibreFranklin-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Libre Franklin';
+            src: url('Fonts/LibreFranklin-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Libre Franklin';
+            src: url('Fonts/LibreFranklin-ExtraBold.otf') format('opentype');
+            font-weight: 800;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Amsterdam Two (script) */
+        @font-face {
+            font-family: 'Amsterdam Two';
+            src: url('Fonts/amsterdam-two-ttf.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Use them */
+
+        :root {
+            --brand-blue: 213 86% 32%;
+            --brand-blue-dark: 213 86% 24%;
+            --ink: 214 36% 18%;
+            --muted: 215 15% 45%;
+            --paper: 0 0% 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            color: hsl(var(--ink));
+            background: hsl(var(--paper));
+            line-height: 1.4;
+        }
+
+        /* Make the exported area exactly one PDF page: 297mm × 167mm */
+        .pdf-page {
+            width: 280mm;
+            height: 167mm;
+            /* 16:9 @ A4 width */
+            display: grid;
+            place-items: center;
+            padding: 0;
+            /* pdf margin will handle top spacing */
+            overflow: hidden;
+        }
+
+
+        .certificate {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: hsl(73.48deg 59.73% 70.78%);
+            background: url('lovable-uploads/36a542dd-8530-4926-9230-2a511932a566.png') center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .content {
+            position: absolute;
+            inset: 4% 5% 6% 5%;
+            display: grid;
+            grid-template-rows: auto 0fr auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .logo {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+        }
+
+        .logo-mark {
+            width: 26px;
+            height: 26px;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-mark::before,
+        .logo-mark::after {
+            content: "";
+            position: absolute;
+            background: #fff;
+            transform-origin: center;
+        }
+
+        .logo-mark::before {
+            width: 2px;
+            height: 18px;
+            left: 50%;
+            top: 4px;
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .logo-mark::after {
+            width: 14px;
+            height: 2px;
+            left: 6px;
+            top: 12px;
+            transform: rotate(45deg);
+        }
+
+        main {
+            text-align: center;
+            align-self: center;
+        }
+
+        .title {
+            margin: 18px 0 6px;
+            font-size: 28pt;
+            font-weight: 800;
+            letter-spacing: .5px;
+            color: hsl(var(--brand-blue));
+            text-transform: uppercase;
+            font-family: 'LibreFranklin-ExtraBold', sans-serif;
+        }
+
+        .subtitle {
+            margin: 0 0 24px;
+            font-size: 16pt;
+            letter-spacing: .15em;
+            color: hsl(var(--brand-blue));
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .presented {
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            color: hsl(var(--muted));
+            margin-top: 10px;
+        }
+
+        .name {
+            margin: 35px 0;
+            font-family: 'Amsterdam Two', cursive;
+            ;
+            font-size: 24pt;
+            color: hsl(var(--brand-blue-dark));
+        }
+
+        .blurb {
+            margin: 20px auto;
+            max-width: 180mm;
+            padding: 14px;
+            font-size: 11pt;
+            color: #5f5f5f;
+             font-family: revert;
+        }
+
+        .rule {
+            position: relative;
+            height: 1px;
+            background: hsl(var(--brand-blue) / .5);
+            margin: 18px auto;
+            width:57%;
+        }
+
+        .rule::before,
+        .rule::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            background: hsl(var(--brand-blue));
+            transform: translateY(-50%) rotate(45deg);
+            border-radius: 2px;
+        }
+
+        .rule::before {
+            left: -6px;
+        }
+
+        .rule::after {
+            right: -6px;
+        }
+
+        footer {
+            text-align: center;
+        }
+
+        .issued {
+            color: #5f5f5f;
+            font-size: 12pt;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+             font-family: revert;
+        }
+
+        .sign-name {
+            margin-bottom: 4px;
+            color: #5f5f5f;
+            font-size: 11pt;
+             font-family: revert;
+        }
+
+        .sign-role {
+            color: hsl(var(--muted));
+            font-size: 11pt;
+            color: #5f5f5f;
+            font-family: revert;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- This is EXACTLY one PDF page -->
+    <div id="certificate" class="pdf-page">
+        <article class="certificate" aria-label="Tree Plantation Certificate">
+            <div class="content">
+                <!-- <header>
+          <div class="logo" aria-label="Brand logo">
+            <img src="lovable-uploads/logo.png" alt="" height="40">
+          </div>
+        </header> -->
+
+                <main>
+                    <h1 class="title">Tree Plantation Certificate</h1>
+
+                    <div class="presented">Presented To</div>
+                    <div class="name">Girish Hingorani</div>
+
+                    <div class="blurb">
+                        <div> A tree has been planted in your name as a living symbol of our.</div>
+                        <div> shared values in protecting the environment and our ongoing efforts to</div>
+                        <div> build a healthier planet.</div>
+                    </div>
+
+                    <div class="rule" aria-hidden="true"></div>
+                </main>
+
+                <footer>
+                    <div class="issued">GIFTED BY</div>
+                    <div style="line-height: 1.6;">
+                        <div class="sign-name">Vir S. Advani</div>
+                        <div class="sign-role">Chairman &amp; Managing Director<br />Blue Star Limited</div>
+                    </div>
+                    <img style="margin-top: 50px;" src="lovable-uploads/f4f.png" alt="" height="40">
+                </footer>
+            </div>
+        </article>
+    </div>
+
+    <div style="text-align:center;margin:16px 0;">
+        <button id="download-image">Download as Image</button>
+        <div id="canvas-preview" style="margin-top:24px;"></div>
+    </div>
+
+    <script>
+    // Wait for fonts and images to load before export
+    async function ready() {
+        if (document.fonts && document.fonts.ready) {
+            try { await document.fonts.ready; } catch (e) { }
+        }
+        await new Promise(r => setTimeout(r, 100));
+    }
+
+    document.getElementById('download-image').addEventListener('click', async () => {
+        await ready();
+        const element = document.getElementById('certificate');
+        html2canvas(element, {useCORS: true, scale: 2}).then(canvas => {
+            // Show canvas preview
+            const previewDiv = document.getElementById('canvas-preview');
+            previewDiv.innerHTML = '';
+            previewDiv.appendChild(canvas);
+            // Download image
+            const link = document.createElement('a');
+            link.download = 'certificate.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+    });
+    </script>
+</body>
+
+</html>
