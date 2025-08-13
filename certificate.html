@@ -32,26 +32,19 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
         rel="stylesheet">
 
     <style>
-        /* Libre Franklin */
+        /* DIN 2014 Regular */
         @font-face {
-            font-family: 'Libre Franklin';
-            src: url('Fonts/LibreFranklin-Regular.otf') format('opentype');
+            font-family: 'DIN 2014';
+            src: url('Fonts/DIN2014-Regular.ttf') format('truetype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
         }
 
+        /* DIN 2014 Extra Bold */
         @font-face {
-            font-family: 'Libre Franklin';
-            src: url('Fonts/LibreFranklin-Bold.ttf') format('truetype');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Libre Franklin';
-            src: url('Fonts/LibreFranklin-ExtraBold.otf') format('opentype');
+            font-family: 'DIN 2014';
+            src: url('Fonts/DIN 2014 Extra Bold.ttf') format('truetype');
             font-weight: 800;
             font-style: normal;
             font-display: swap;
@@ -82,7 +75,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
 
         body {
             margin: 0;
-            font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            font-family: 'DIN 2014';
             color: hsl(var(--ink));
             background: hsl(var(--paper));
             line-height: 1.4;
@@ -90,7 +83,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
 
         /* Make the exported area exactly one PDF page: 297mm × 167mm */
         .pdf-page {
-            width: 280mm;
+            width: 260mm;
             height: 167mm;
             /* 16:9 @ A4 width */
             display: grid;
@@ -105,14 +98,14 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
             position: relative;
             width: 100%;
             height: 100%;
-            background: hsl(73.48deg 59.73% 70.78%);
-            background: url('lovable-uploads/36a542dd-8530-4926-9230-2a511932a566.png') center/cover no-repeat;
+            /* background: hsl(73.48deg 59.73% 70.78%); */
+          background: url("lovable-uploads/Blue Star.jpg") center / 100% 100% no-repeat;
             overflow: hidden;
         }
 
         .content {
             position: absolute;
-            inset: 4% 5% 6% 5%;
+            inset: 10% 5% 6% 5%;
             display: grid;
             grid-template-rows: auto 0fr auto;
         }
@@ -171,18 +164,18 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
 
         .title {
             margin: 18px 0 6px;
-            font-size: 28pt;
+            font-size: 30pt;
             font-weight: 800;
-            letter-spacing: .5px;
-            color: hsl(var(--brand-blue));
+            letter-spacing: 2.5px;
+            color: #0A5CA9;
             text-transform: uppercase;
-            font-family: 'LibreFranklin-ExtraBold', sans-serif;
+            font-family: 'DIN 2014';
         }
 
         .subtitle {
             margin: 0 0 24px;
-            font-size: 16pt;
-            letter-spacing: .15em;
+            font-size: 19pt;
+            letter-spacing: 1em;
             color: hsl(var(--brand-blue));
             text-transform: uppercase;
             font-weight: 700;
@@ -192,33 +185,63 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
             font-size: 10pt;
             text-transform: uppercase;
             letter-spacing: .15em;
-            color: hsl(var(--muted));
-            margin-top: 10px;
+            color: #606161;
+            margin-top: 20px;
+            font-family: 'DIN 2014';
         }
 
         .name {
-            margin: 35px 0;
-            font-family: 'Amsterdam Two', cursive;
-            ;
+            margin: 15px 0;
+            font-family: 'Amsterdam Two';
             font-size: 24pt;
-            color: hsl(var(--brand-blue-dark));
+                       color: #0A5CA9;
+
         }
 
         .blurb {
-            margin: 20px auto;
+            margin:40px auto 22px;
             max-width: 180mm;
-            padding: 14px;
-            font-size: 11pt;
-            color: #5f5f5f;
-             font-family: revert;
+            padding:0px 14px;
+            font-size: 12pt;
+            color: #606161;
+            font-family: 'DIN 2014';
         }
 
         .rule {
+    position: relative;
+    height: 1px; /* Thicker for visibility */
+    background: #0A5CA9;
+    margin: 20px auto 25px;
+    width: 55%;
+}
+.rule::before,
+.rule::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 9px; /* Bigger for better match */
+    height: 9px;
+    border-radius: 4px 0px;
+    background: #0A5CA9; /* Brand blue */
+    transform: translateY(-50%) rotate(45deg);
+}
+.rule::before {
+    left: -6px; /* Half width to align edge */
+}
+.rule::after {
+    right: -6px;
+}
+
+
+
+
+
+        /* .rule {
             position: relative;
             height: 1px;
             background: hsl(var(--brand-blue) / .5);
             margin: 18px auto;
-            width:57%;
+            width:55%;
         }
 
         .rule::before,
@@ -239,7 +262,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
 
         .rule::after {
             right: -6px;
-        }
+        } */
 
         footer {
             text-align: center;
@@ -251,21 +274,21 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
             margin-bottom: 6px;
             text-transform: uppercase;
             letter-spacing: 2px;
-             font-family: revert;
+            font-family: 'DIN 2014';
         }
 
         .sign-name {
             margin-bottom: 4px;
             color: #5f5f5f;
             font-size: 11pt;
-             font-family: revert;
+            font-family: 'DIN 2014';
         }
 
         .sign-role {
             color: hsl(var(--muted));
             font-size: 11pt;
             color: #5f5f5f;
-            font-family: revert;
+            font-family: 'DIN 2014';
         }
     </style>
 </head>
@@ -288,7 +311,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
                     <div class="name">Girish Hingorani</div>
 
                     <div class="blurb">
-                        <div> A tree has been planted in your name as a living symbol of our.</div>
+                        <div> A tree has been planted in your name as a living symbol of our</div>
                         <div> shared values in protecting the environment and our ongoing efforts to</div>
                         <div> build a healthier planet.</div>
                     </div>
@@ -302,7 +325,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
                         <div class="sign-name">Vir S. Advani</div>
                         <div class="sign-role">Chairman &amp; Managing Director<br />Blue Star Limited</div>
                     </div>
-                    <img style="margin-top: 50px;" src="lovable-uploads/f4f.png" alt="" height="40">
+                    <img style="margin-top: 70px;" src="lovable-uploads/f4f.png" alt="" height="40">
                 </footer>
             </div>
         </article>
@@ -325,11 +348,33 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
     document.getElementById('download-image').addEventListener('click', async () => {
         await ready();
         const element = document.getElementById('certificate');
-        html2canvas(element, {useCORS: true, scale: 2}).then(canvas => {
+        // Calculate scale to get 3000x2000 output
+        const desiredWidth = 3000;
+        const desiredHeight = 2000;
+        const rect = element.getBoundingClientRect();
+        const scaleX = desiredWidth / rect.width;
+        const scaleY = desiredHeight / rect.height;
+        const scale = Math.min(scaleX, scaleY);
+        html2canvas(element, {useCORS: true, scale: scale, width: rect.width, height: rect.height}).then(canvas => {
+            // Resize canvas to exactly 3000x2000 if needed
+            if (canvas.width !== desiredWidth || canvas.height !== desiredHeight) {
+                const resized = document.createElement('canvas');
+                resized.width = desiredWidth;
+                resized.height = desiredHeight;
+                const ctx = resized.getContext('2d');
+                ctx.drawImage(canvas, 0, 0, desiredWidth, desiredHeight);
+                canvas = resized;
+            }
             // Show canvas preview
             const previewDiv = document.getElementById('canvas-preview');
             previewDiv.innerHTML = '';
             previewDiv.appendChild(canvas);
+            // Show canvas dimensions
+            const dim = document.createElement('div');
+            dim.style.marginTop = '8px';
+            dim.style.font = '14px monospace';
+            dim.textContent = `Canvas size: ${canvas.width} x ${canvas.height} px`;
+            previewDiv.appendChild(dim);
             // Download image
             const link = document.createElement('a');
             link.download = 'certificate.png';
