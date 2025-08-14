@@ -191,7 +191,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
         }
 
         .name {
-            margin: 15px 0;
+            margin: 28px 15px 0;
             font-family: 'Amsterdam Two';
             font-size: 24pt;
                        color: #0A5CA9;
@@ -199,7 +199,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
         }
 
         .blurb {
-            margin:40px auto 22px;
+            margin:35px auto 22px;
             max-width: 180mm;
             padding:0px 14px;
             font-size: 12pt;
@@ -211,7 +211,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
     position: relative;
     height: 1px; /* Thicker for visibility */
     background: #0A5CA9;
-    margin: 20px auto 25px;
+    margin: 20px auto 18px;
     width: 55%;
 }
 .rule::before,
@@ -308,7 +308,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
                     <h1 class="title">Tree Plantation Certificate</h1>
 
                     <div class="presented">Presented To</div>
-                    <div class="name">Girish Hingorani</div>
+                    <div class="name">Girish Singh</div>
 
                     <div class="blurb">
                         <div> A tree has been planted in your name as a living symbol of our</div>
@@ -325,7 +325,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
                         <div class="sign-name">Vir S. Advani</div>
                         <div class="sign-role">Chairman &amp; Managing Director<br />Blue Star Limited</div>
                     </div>
-                    <img style="margin-top: 70px;" src="lovable-uploads/f4f.png" alt="" height="40">
+                    <img style="margin-top: 60px;" src="lovable-uploads/f4f.png" alt="" height="40">
                 </footer>
             </div>
         </article>
@@ -345,42 +345,58 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
         await new Promise(r => setTimeout(r, 100));
     }
 
+    const  namelist =["Esha Ahuja","Somya Gaur","Ashmitha Shetty","Megha Sawhney","Jagdish Mastud","Girish Hingorani"];
+    const certificate = function generateCertificate(name) {
+        const nameElement = document.querySelector('.name');
+        nameElement.textContent = name;
+    };
+
     document.getElementById('download-image').addEventListener('click', async () => {
-        await ready();
         const element = document.getElementById('certificate');
-        // Calculate scale to get 3000x2000 output
-        const desiredWidth = 3000;
-        const desiredHeight = 2000;
-        const rect = element.getBoundingClientRect();
-        const scaleX = desiredWidth / rect.width;
-        const scaleY = desiredHeight / rect.height;
-        const scale = Math.min(scaleX, scaleY);
-        html2canvas(element, {useCORS: true, scale: scale, width: rect.width, height: rect.height}).then(canvas => {
-            // Resize canvas to exactly 3000x2000 if needed
-            if (canvas.width !== desiredWidth || canvas.height !== desiredHeight) {
-                const resized = document.createElement('canvas');
-                resized.width = desiredWidth;
-                resized.height = desiredHeight;
-                const ctx = resized.getContext('2d');
-                ctx.drawImage(canvas, 0, 0, desiredWidth, desiredHeight);
-                canvas = resized;
-            }
-            // Show canvas preview
-            const previewDiv = document.getElementById('canvas-preview');
-            previewDiv.innerHTML = '';
-            previewDiv.appendChild(canvas);
-            // Show canvas dimensions
-            const dim = document.createElement('div');
-            dim.style.marginTop = '8px';
-            dim.style.font = '14px monospace';
-            dim.textContent = `Canvas size: ${canvas.width} x ${canvas.height} px`;
-            previewDiv.appendChild(dim);
-            // Download image
-            const link = document.createElement('a');
-            link.download = 'certificate.png';
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        });
+        const previewDiv = document.getElementById('canvas-preview');
+        previewDiv.innerHTML = '';
+        for (let i = 0; i < namelist.length; i++) {
+            const name = namelist[i];
+            // Set the name
+            certificate(name);
+            await ready();
+            // Calculate scale to get 3000x2000 output
+            const desiredWidth = 3000;
+            const desiredHeight = 2000;
+            const rect = element.getBoundingClientRect();
+            const scaleX = desiredWidth / rect.width;
+            const scaleY = desiredHeight / rect.height;
+            const scale = Math.min(scaleX, scaleY);
+            // Wait a moment for DOM update
+            await new Promise(r => setTimeout(r, 50));
+            await html2canvas(element, {useCORS: true, scale: scale, width: rect.width, height: rect.height}).then(canvas => {
+                // Resize canvas to exactly 3000x2000 if needed
+                if (canvas.width !== desiredWidth || canvas.height !== desiredHeight) {
+                    const resized = document.createElement('canvas');
+                    resized.width = desiredWidth;
+                    resized.height = desiredHeight;
+                    const ctx = resized.getContext('2d');
+                    ctx.drawImage(canvas, 0, 0, desiredWidth, desiredHeight);
+                    canvas = resized;
+                }
+                // Show preview only for the first name
+                if (i === 0) {
+                    previewDiv.appendChild(canvas);
+                    const dim = document.createElement('div');
+                    dim.style.marginTop = '8px';
+                    dim.style.font = '14px monospace';
+                    dim.textContent = `Canvas size: ${canvas.width} x ${canvas.height} px`;
+                    previewDiv.appendChild(dim);
+                }
+                // Download image for each name
+                const link = document.createElement('a');
+                link.download = `${name.replace(/ /g, '_')}_certificate.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+        // Restore the first name after loop
+        certificate(namelist[0]);
     });
     </script>
 </body>
