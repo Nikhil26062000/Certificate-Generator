@@ -345,7 +345,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
         await new Promise(r => setTimeout(r, 100));
     }
 
-    const  namelist =["Esha Ahuja","Somya Gaur","Ashmitha Shetty","Megha Sawhney","Jagdish Mastud","Girish Hingorani"];
+    const  namelist =["Priya Anil Shelar","Bikash Chandra Gupta","Hardik Thakkar","Vipul Bhardwaj","Thiruvengadam M","Prateek Sen","Rajesh S","Anand M"]
     const certificate = function generateCertificate(name) {
         const nameElement = document.querySelector('.name');
         nameElement.textContent = name;
@@ -356,6 +356,7 @@ http://localhost/F4F/FFF/view/donation-certificate/template/bluestart/Fonts/Libr
         const previewDiv = document.getElementById('canvas-preview');
         previewDiv.innerHTML = '';
         for (let i = 0; i < namelist.length; i++) {
+            console.log("img :",i)
             const name = namelist[i];
             // Set the name
             certificate(name);
